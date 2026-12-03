@@ -1,1 +1,1 @@
-export PATH="./bin:$ZSH/bin:$HOME/.local/bin:$PATH"
+export PATH="$ZSH/bin:$HOME/.local/bin:$PATH"
