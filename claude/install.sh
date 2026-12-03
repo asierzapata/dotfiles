@@ -20,6 +20,10 @@ chmod +x "$DOTFILES_CLAUDE/statusline.sh"
 
 echo "  Linked statusline.sh"
 
+ln -sf "$DOTFILES_CLAUDE/statusline-worktree.sh" "$CLAUDE_DIR/statusline-worktree.sh"
+chmod +x "$DOTFILES_CLAUDE/statusline-worktree.sh"
+echo "  Linked statusline-worktree.sh"
+
 # Symlink command files
 if [ -d "$DOTFILES_CLAUDE/commands" ]; then
   for cmd_file in "$DOTFILES_CLAUDE/commands"/*.md; do
@@ -38,24 +42,7 @@ if [ -d "$DOTFILES_CLAUDE/commands" ]; then
   done
 fi
 
-# Symlink skill directories
-if [ -d "$DOTFILES_CLAUDE/skills" ]; then
-  mkdir -p "$CLAUDE_DIR/skills"
-  for skill_dir in "$DOTFILES_CLAUDE/skills"/*/; do
-    if [ -d "$skill_dir" ]; then
-      skill_name=$(basename "$skill_dir")
-      target="$CLAUDE_DIR/skills/$skill_name"
-
-      # Remove existing file/symlink/directory
-      if [ -e "$target" ] || [ -L "$target" ]; then
-        rm -rf "$target"
-      fi
-
-      ln -s "$skill_dir" "$target"
-      echo "  Linked skill: $skill_name"
-    fi
-  done
-fi
+# Skills are linked by agents/install.sh, which shares them with every agent.
 
 # Symlink global CLAUDE.md
 if [ -f "$DOTFILES_CLAUDE/CLAUDE.md" ]; then
@@ -89,7 +76,7 @@ if [ ! -f "$CLAUDE_DIR/settings.json" ]; then
   echo "  → You may want to add your AWS profile and other machine-specific settings"
 else
   echo "  settings.json already exists (not modified)"
-  echo "  → Ensure it has statusLine.command set to ~/.claude/statusline.sh"
+  echo "  → Ensure it has statusLine.command set to ~/.claude/statusline-worktree.sh"
 fi
 
 # Ensure the Rex long-running command hook is registered in settings.json

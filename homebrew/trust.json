@@ -1,15 +1,12 @@
 {
   "trustedformulae": [
-    "anomalyco/tap/opencode",
-    "asmvik/formulae/skhd",
     "asmvik/formulae/yabai",
     "d12frosted/emacs-plus/emacs-plus@29",
     "d12frosted/emacs-plus/emacs-plus@30",
-    "deepanshumishraa/tap/leaf",
-    "runpod/runpodctl/runpodctl"
+    "deepanshumishraa/tap/leaf"
   ],
   "trustedtaps": [
-    "asierzapata/phaneros",
+    "asierzapata/saku",
     "felixkratz/formulae"
   ]
 }
